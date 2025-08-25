@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animación Madara</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+
+        .container {
+            width: 800px;
+            height: 500px;
+            background-color: rgb(255, 255, 255);
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 400px;
+            justify-content: center;
+        }
+
+        .caminar {
+            width: 800px;        /* ancho de un cuadro del sprite */
+            height: 800px;       /* alto de un cuadro */
+            background: url("imagenes/madara.png") left center;
+            background-size: 1920px 512px; /* 5 cuadros de 384px = 1920px */
+            animation: caminar 1s steps(5) infinite; 
+        }
+
+        @keyframes caminar {
+            from {
+                background-position: 0px;
+            }
+            to {
+                background-position: -1920px; /* se mueve todo el ancho del sprite */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="caminar"></div>
+    </div>
+</body>
+</html>
